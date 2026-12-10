@@ -65,7 +65,7 @@
         from { transform: translate3d(-1.5%, -1%, 0) scale(1); }
         to   { transform: translate3d(1.5%, 1.2%, 0) scale(1.06); }
       }
-      .stars { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+      .stars { position: fixed; top: -70px; bottom: -70px; left: 0; right: 0; z-index: 0; pointer-events: none; overflow: hidden; }
       .star {
         position: absolute; border-radius: 50%;
         background: #fff;
@@ -162,6 +162,7 @@
         background: radial-gradient(circle at 34% 30%, var(--moon-bright) 0%, var(--moon) 46%, #dfcd97 100%);
         box-shadow: 0 0 38px rgba(247, 238, 201, 0.55), 0 0 120px rgba(247, 238, 201, 0.28), inset -16px -12px 30px rgba(160, 140, 90, 0.38);
         position: relative;
+        overflow: hidden;
         animation: moonFloat 6s ease-in-out infinite;
       }
       @keyframes moonFloat {
@@ -504,6 +505,33 @@
       }
       footer .fm { color: var(--gold); font-size: 1.1rem; }
 
+
+      /* ============ NOVO: aurora, vagalumes, fase da lua, estrelas tocaveis, carta digitada ============ */
+      .aurora { position: fixed; top: -20%; bottom: -20%; left: 0; right: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+      .aurora .blob { position: absolute; border-radius: 50%; filter: blur(28px); }
+      .aurora .b1 { width: 72vmax; height: 34vmax; left: -12%; top: 6%; background: radial-gradient(ellipse at center, rgba(64, 224, 160, 0.20), transparent 65%); animation: auroraDrift1 38s ease-in-out infinite alternate; }
+      .aurora .b2 { width: 60vmax; height: 30vmax; right: -14%; top: 34%; background: radial-gradient(ellipse at center, rgba(150, 110, 255, 0.18), transparent 65%); animation: auroraDrift2 46s ease-in-out infinite alternate; }
+      .aurora .b3 { width: 50vmax; height: 26vmax; left: 22%; top: 62%; background: radial-gradient(ellipse at center, rgba(232, 180, 200, 0.12), transparent 65%); animation: auroraDrift1 52s ease-in-out infinite alternate-reverse; }
+      @keyframes auroraDrift1 { from { transform: translate3d(-4%, 0, 0); opacity: 0.7; } to { transform: translate3d(5%, 3%, 0); opacity: 1; } }
+      @keyframes auroraDrift2 { from { transform: translate3d(4%, -2%, 0); opacity: 0.6; } to { transform: translate3d(-5%, 2%, 0); opacity: 1; } }
+
+      .fireflies { position: fixed; top: -25%; bottom: -25%; left: 0; right: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+      .firefly { position: absolute; border-radius: 50%; background: radial-gradient(circle, #ffe9a8, rgba(255, 233, 168, 0) 70%); box-shadow: 0 0 12px 3px rgba(255, 220, 120, 0.45); opacity: 0; animation: fireflyFloat var(--fd, 16s) ease-in-out infinite alternate; animation-delay: var(--fdelay, 0s); }
+      @keyframes fireflyFloat { 0% { transform: translate(0, 0); opacity: 0; } 15% { opacity: 0.85; } 50% { transform: translate(26px, -42px); opacity: 0.35; } 85% { opacity: 0.75; } 100% { transform: translate(-20px, -78px); opacity: 0; } }
+
+      .moon-shadow { position: absolute; inset: -3%; border-radius: 50%; background: radial-gradient(circle, #0a0f28 52%, rgba(10, 15, 40, 0.85) 66%, rgba(10, 15, 40, 0) 78%); transform: translateX(var(--phase, 130px)); pointer-events: none; }
+
+      .tap-stars { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+      .tap-star { position: absolute; width: 30px; height: 30px; margin: -15px 0 0 -15px; cursor: pointer; pointer-events: auto; animation: twinkle var(--tw, 3s) ease-in-out infinite alternate; }
+      .tap-star::before { content: ""; position: absolute; left: 50%; top: 50%; width: var(--sz, 6px); height: var(--sz, 6px); margin: calc(var(--sz, 6px) / -2) 0 0 calc(var(--sz, 6px) / -2); border-radius: 50%; background: #fff; }
+      .tap-star.gold::before { background: var(--gold); box-shadow: 0 0 10px 3px rgba(226, 196, 124, 0.6); }
+      .tap-star.white::before { box-shadow: 0 0 9px 2px rgba(255, 255, 255, 0.55); }
+      .tap-star.popped { animation: starPop 0.45s ease-out; }
+      @keyframes starPop { 0% { transform: scale(1); } 40% { transform: scale(1.9); } 100% { transform: scale(1); } }
+
+      .type-caret { display: inline-block; width: 2px; height: 1.05em; background: #7a5c14; margin-left: 2px; vertical-align: -0.12em; animation: caretBlink 0.9s steps(1) infinite; }
+      @keyframes caretBlink { 50% { opacity: 0; } }
+
       @media (min-width: 720px) {
         .letter { padding: 60px 50px 50px; }
         .letter p { font-size: 1.4rem; }
@@ -514,7 +542,7 @@
 
       @media (prefers-reduced-motion: reduce) {
         html { scroll-behavior: auto; }
-        .star, .shooting, .dust, .scroll-cue, .moon, .moon-halo, .orbit, .nebula, .cover h1, .open-btn, .frame .inner .fm, .closing .moon-small, .moment.in::before { animation: none !important; }
+        .star, .shooting, .dust, .scroll-cue, .moon, .moon-halo, .orbit, .nebula, .cover h1, .open-btn, .frame .inner .fm, .closing .moon-small, .moment.in::before, .aurora .blob, .firefly, .tap-star, .type-caret { animation: none !important; }
         .reveal, .trio span, .traits li { opacity: 1 !important; transform: none !important; filter: none !important; transition: none !important; }
         .day::before { transform: scaleY(1); transition: none; }
         .cover-in { animation: none; }
@@ -523,18 +551,21 @@
     </style>
   </head>
   <body>
+    <div class="aurora" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div>
     <div class="nebula" aria-hidden="true"></div>
     <div class="stars" id="stars" aria-hidden="true"></div>
+    <div class="fireflies" id="fireflies" aria-hidden="true"></div>
 
     <main>
       <!-- CAPA -->
       <header class="cover">
+        <div class="tap-stars" id="tapStars" aria-hidden="true"></div>
         <div class="moon-wrap cover-in" aria-hidden="true">
           <span class="moon-halo"></span>
           <span class="moon-halo h2"></span>
           <span class="orbit"><i></i></span>
           <span class="orbit o2"><i></i></span>
-          <div class="moon"></div>
+          <div class="moon"><span class="moon-shadow" id="moonShadow"></span></div>
         </div>
         <p class="for cover-in d1">para</p>
         <h1 class="cover-in d2">Selene</h1>
@@ -741,18 +772,70 @@
             frag.appendChild(dust);
           }
         }
+        if (!reduce) {
+          var flyBox = document.getElementById('fireflies');
+          if (flyBox) {
+            for (var f = 0; f < 14; f++) {
+              var fl = document.createElement('span');
+              fl.className = 'firefly';
+              var fs = 4 + Math.random() * 3;
+              fl.style.width = fs + 'px';
+              fl.style.height = fs + 'px';
+              fl.style.left = (Math.random() * 100) + '%';
+              fl.style.top = (12 + Math.random() * 76) + '%';
+              fl.style.setProperty('--fd', (12 + Math.random() * 10).toFixed(1) + 's');
+              fl.style.setProperty('--fdelay', (Math.random() * 10).toFixed(1) + 's');
+              flyBox.appendChild(fl);
+            }
+          }
+        }
+        var tapBox = document.getElementById('tapStars');
+        if (tapBox) {
+          for (var t = 0; t < 12; t++) {
+            var ts = document.createElement('span');
+            ts.className = 'tap-star ' + (Math.random() < 0.5 ? 'gold' : 'white');
+            ts.style.setProperty('--sz', (5 + Math.random() * 3).toFixed(1) + 'px');
+            ts.style.left = (Math.random() < 0.5 ? (4 + Math.random() * 18) : (78 + Math.random() * 18)) + '%';
+            ts.style.top = (6 + Math.random() * 82) + '%';
+            ts.style.setProperty('--tw', (2 + Math.random() * 3).toFixed(2) + 's');
+            ts.style.animationDelay = (Math.random() * 4).toFixed(2) + 's';
+            tapBox.appendChild(ts);
+          }
+          tapBox.addEventListener('click', function (ev) {
+            var star = ev.target;
+            if (!star || !star.classList || !star.classList.contains('tap-star')) return;
+            burstFrom(star);
+            star.classList.remove('popped');
+            void star.offsetWidth;
+            star.classList.add('popped');
+            setTimeout(function () { star.classList.remove('popped'); }, 500);
+          });
+        }
         box.appendChild(frag);
 
-        // Gentle parallax on the starfield while scrolling
+        // Parallax em camadas + fase da lua conforme a rolagem
+        var aurora = document.querySelector('.aurora');
+        var flies = document.getElementById('fireflies');
+        var moonShadow = document.getElementById('moonShadow');
         var ticking = false;
-        window.addEventListener('scroll', function () {
+        function onScroll() {
           if (reduce || ticking) return;
           ticking = true;
           requestAnimationFrame(function () {
-            box.style.transform = 'translateY(' + (window.scrollY * -0.04) + 'px)';
+            var max = document.documentElement.scrollHeight - window.innerHeight;
+            var prog = max > 0 ? Math.min(window.scrollY / max, 1) : 0;
+            box.style.transform = 'translateY(' + (-prog * 60) + 'px)';
+            if (aurora) aurora.style.transform = 'translateY(' + (-prog * 100) + 'px)';
+            if (flies) flies.style.transform = 'translateY(' + (-prog * 120) + 'px)';
+            if (moonShadow) {
+              var coverProg = Math.min(window.scrollY / window.innerHeight, 1);
+              moonShadow.style.setProperty('--phase', (130 - coverProg * 130).toFixed(1) + 'px');
+            }
             ticking = false;
           });
-        }, { passive: true });
+        }
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
       })();
 
       // Sparkle burst when the letter opens
@@ -778,6 +861,50 @@
         }
       }
 
+      // Carta digitada letra por letra quando abre
+      var typing = false;
+      var typedDone = false;
+      function typeLetter() {
+        if (typedDone) return;
+        var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var paras = Array.prototype.slice.call(document.querySelectorAll('.letter > p:not(.dear):not(.sign)'));
+        if (!paras.length) return;
+        if (reduceMotion) { typedDone = true; return; }
+        var texts = paras.map(function (p) { return p.textContent; });
+        paras.forEach(function (p) { p.textContent = ''; });
+        typing = true;
+        var caret = document.createElement('span');
+        caret.className = 'type-caret';
+        var pi = 0, ci = 0, stopped = false;
+        function finishAll() {
+          if (!typing) return;
+          stopped = true;
+          paras.forEach(function (p, i) { p.textContent = texts[i]; });
+          if (caret.parentNode) caret.remove();
+          typing = false;
+          typedDone = true;
+        }
+        function step() {
+          if (stopped) return;
+          if (pi >= paras.length) { finishAll(); return; }
+          var p = paras[pi];
+          ci += 2;
+          p.textContent = texts[pi].slice(0, ci);
+          p.appendChild(caret);
+          if (ci >= texts[pi].length) {
+            pi++; ci = 0;
+            if (pi < paras.length) { setTimeout(step, 450); }
+            else { setTimeout(finishAll, 300); }
+          } else {
+            setTimeout(step, 16);
+          }
+        }
+        paras[0].appendChild(caret);
+        setTimeout(step, 0);
+        var letterEl = document.querySelector('.letter');
+        if (letterEl) letterEl.addEventListener('click', function () { if (typing) finishAll(); });
+      }
+
       // Open the letter
       var btn = document.getElementById('openBtn');
       var cue = document.getElementById('scrollCue');
@@ -790,6 +917,7 @@
         btn.style.opacity = '0.8';
         cue.classList.add('show');
         initReveal();
+        setTimeout(typeLetter, 800);
         setTimeout(function () {
           document.getElementById('carta').scrollIntoView({ behavior: 'smooth', block: 'start' });
         }, 650);
